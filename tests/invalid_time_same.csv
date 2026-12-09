@@ -1,0 +1,4 @@
+day,hour,voltage_V,current_A,power_factor
+1,5,230.0,3.0,0.95
+1,6,231.0,2.8,0.95
+1,6,231.0,2.6,0.96

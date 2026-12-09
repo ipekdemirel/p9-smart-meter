@@ -1,0 +1,5 @@
+*.o
+smart_meter
+smart_meter.exe
+output.txt
+out.txt
