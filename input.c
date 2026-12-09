@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <errno.h>
 #include "input.h"
 
 /* Satirin sonundaki \n, \r ve bosluklari siler */
@@ -31,12 +32,18 @@ static int parse_line(const char *line, Record *r)
     const char *p = line;
     char *end;
 
-    r->day = (int)strtol(p, &end, 10);
-    if (end == p || *end != ',') return 0;
+    errno = 0;
+    long day = strtol(p, &end, 10);
+    if (errno == ERANGE || end == p || *end != ',' || day < DAY_MIN || day > DAY_MAX)
+        return 0;
+    r->day = (int)day;
     p = end + 1;
 
-    r->hour = (int)strtol(p, &end, 10);
-    if (end == p || *end != ',') return 0;
+    errno = 0;
+    long hour = strtol(p, &end, 10);
+    if (errno == ERANGE || end == p || *end != ',' || hour < HOUR_MIN || hour > HOUR_MAX)
+        return 0;
+    r->hour = (int)hour;
     p = end + 1;
 
     r->voltage_V = strtod(p, &end);
@@ -57,8 +64,6 @@ static int parse_line(const char *line, Record *r)
  * NaN gelirse kosullar yanlis cikar -> "gecersiz" sayilir (bilerek bu sekilde yazildi). */
 static int check_ranges(const Record *r)
 {
-    if (!(r->day >= DAY_MIN && r->day <= DAY_MAX))                  return 0;
-    if (!(r->hour >= HOUR_MIN && r->hour <= HOUR_MAX))              return 0;
     if (!(r->voltage_V >= VOLTAGE_MIN && r->voltage_V <= VOLTAGE_MAX)) return 0;
     if (!(r->current_A >= CURRENT_MIN && r->current_A <= CURRENT_MAX)) return 0;
     if (!(r->power_factor > PF_MIN_EXCL && r->power_factor <= PF_MAX)) return 0;
@@ -128,11 +133,16 @@ int read_records(const char *filename, Record records[], int max_records)
 
         records[count++] = r;
     }
+    int read_failed = ferror(fp);
     fclose(fp);
 
-    if (count == 0) {
-        fprintf(stderr, "ERROR: no data records in '%s'\n", filename);
+    if (read_failed) {
+        fprintf(stderr, "ERROR: cannot read input file '%s'\n", filename);
         return -1;
+    }
+    /* Eksik veri icin ilk beklenen kaydin satirini bildir. */
+    if (count < MIN_RECORDS) {
+        return fail_line(line_no + 1);
     }
     return count;
 }

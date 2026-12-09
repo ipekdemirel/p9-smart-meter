@@ -35,3 +35,14 @@ Windows PowerShell:
 - main.c, Makefile
 - sample_input.csv (original, not edited)
 - tests/ and TESTS.md: test files, purpose and expected results
+
+## Integration checks
+
+    make clean
+    make
+    ./smart_meter tests/alert_priority.csv out.txt
+
+Day 1, hour 18 should show `1,18,5.30,5.30,PEAK,4.00,23.34,OVERLOAD`.
+M2 supplies power, energy and tariff. M3 supplies charge, penalty and alert.
+M4 writes the hourly rows and summary. See TESTS.md for expected results,
+VERIFICATION.md for the observed results and DEFECT_LOG.md for the fixes.

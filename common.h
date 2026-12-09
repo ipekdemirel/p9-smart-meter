@@ -3,6 +3,7 @@
 #define COMMON_H
 
 /* ---- Sinirlar ---- */
+#define MIN_RECORDS   24
 #define MAX_RECORDS   1000     /* en fazla kayit sayisi (R1)          */
 #define MAX_LINE_LEN  256      /* CSV'de bir satirin en fazla uzunlugu */
 
