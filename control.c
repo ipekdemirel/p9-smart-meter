@@ -23,9 +23,15 @@ const char *alert_name(Alert a)
 /* Oncelik sirasi (R6): OVERLOAD > LOW_VOLTAGE > LOW_PF > NONE */
 static Alert choose_alert(const Record *r)
 {
-    if (r->power_kW > CONTRACT_POWER_KW + TOLERANCE)       return ALERT_OVERLOAD;
-    if (r->voltage_V < LOW_VOLTAGE_LIMIT - TOLERANCE)      return ALERT_LOW_VOLTAGE;
-    if (r->power_factor < PF_LIMIT - TOLERANCE)            return ALERT_LOW_PF;
+    if (r->power_kW > CONTRACT_POWER_KW + TOLERANCE)
+        return ALERT_OVERLOAD;
+
+    if (r->voltage_V < LOW_VOLTAGE_LIMIT)
+        return ALERT_LOW_VOLTAGE;
+
+    if (r->power_factor < PF_LIMIT)
+        return ALERT_LOW_PF;
+
     return ALERT_NONE;
 }
 
@@ -34,14 +40,15 @@ void control_records(Record records[], int count)
     for (int i = 0; i < count; i++) {
         Record *r = &records[i];
 
-        r->base_cost_TL = r->energy_kWh * r->price_TL;                 /* R5 */
+        r->base_cost_TL = r->energy_kWh * r->price_TL; /* R5 */
 
-        if (r->power_factor < PF_LIMIT - TOLERANCE)                    /* ceza sadece PF'ye bagli */
+        /* Ceza sadece guc faktorune bagli. */
+        if (r->power_factor < PF_LIMIT)
             r->penalty_TL = PF_PENALTY_RATE * r->base_cost_TL;
         else
             r->penalty_TL = 0.0;
 
         r->cost_TL = r->base_cost_TL + r->penalty_TL;
-        r->alert   = choose_alert(r);                                  /* R6 */
+        r->alert = choose_alert(r); /* R6 */
     }
 }
