@@ -14,3 +14,9 @@ Verified with GCC and GNU Make on Linux. All 22 CSV cases, including the origina
 | R8 | sample_input.csv | 24 hourly rows. Alert counts 1 OVERLOAD, 1 LOW_VOLTAGE, 3 LOW_PF. | 24 rows and counts 1, 1, 3. | Yes |
 
 The record buffer holds 1,000 entries. With days 1–31, hours 0–23 and strictly increasing timestamps, the largest valid input is 744 records. For a file below the 24-record minimum, the implementation reports the first line after end of file as the missing record.
+## Module 3 threshold test results
+
+- R5 — PF 0.89995 incurred a penalty, with a total hourly cost of 1.37 TL.
+  PF 0.90 incurred zero penalty, with an hourly cost of 1.24 TL. **Pass.**
+- R6 — The first four alerts matched the expected sequence:
+  `LOW_PF`, `NONE`, `LOW_VOLTAGE`, `NONE`. **Pass.**

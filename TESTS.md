@@ -34,3 +34,10 @@ Valid files -> exit code 0. Invalid files -> exit code 1, ONE line on stderr, no
 | invalid_large_day.csv | Day exceeds int range | ERROR: invalid record at line 2 |
 | (nonexistent file) | cannot open | error message, exit 1 |
 | (no arguments) | wrong usage | Usage line, exit 1 |
+
+## Module 3 threshold test
+
+`tests/m3_thresholds.csv` checks the power factor and voltage thresholds.
+For day 1, hours 0–3, the expected alerts are `LOW_PF`, `NONE`,
+`LOW_VOLTAGE`, and `NONE`. The expected hourly costs are
+1.37, 1.24, 1.24, and 1.24 TL.
