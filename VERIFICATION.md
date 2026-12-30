@@ -20,3 +20,14 @@ The record buffer holds 1,000 entries. With days 1–31, hours 0–23 and strict
   PF 0.90 incurred zero penalty, with an hourly cost of 1.24 TL. **Pass.**
 - R6 — The first four alerts matched the expected sequence:
   `LOW_PF`, `NONE`, `LOW_VOLTAGE`, `NONE`. **Pass.**
+
+  ## Module 4 final verification
+
+Verified on Windows using MSYS2 UCRT64 after a clean build.
+
+| Requirement | Test file | Observed result | Status |
+|---|---|---|---|
+| R7 | `sample_input.csv` | Total energy was 47.73 kWh and the total bill was 145.72 TL. Peak power was 5.01 kW on day 1 at hour 18. | Pass |
+| R7 | `tests/period_edges.csv` | The first record with the maximum power was reported as 2.21 kW on day 1 at hour 5. Each tariff's displayed energy was 4.42 kWh. | Pass |
+| R8 | `sample_input.csv` | The report contained 24 hourly rows. Alert counts were 1 OVERLOAD, 1 LOW_VOLTAGE, and 3 LOW_PF. | Pass |
+| R8 | `tests/alert_priority.csv` | Day 1 at hour 18 showed OVERLOAD and a cost of 23.34 TL. The summary showed one of each alert type. | Pass |

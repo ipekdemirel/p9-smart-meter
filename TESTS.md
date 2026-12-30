@@ -41,3 +41,11 @@ Valid files -> exit code 0. Invalid files -> exit code 1, ONE line on stderr, no
 For day 1, hours 0–3, the expected alerts are `LOW_PF`, `NONE`,
 `LOW_VOLTAGE`, and `NONE`. The expected hourly costs are
 1.37, 1.24, 1.24, and 1.24 TL.
+
+## Module 4 report checks
+
+| Test file | Expected result |
+|---|---|
+| `sample_input.csv` | 24 hourly rows, 47.73 kWh total energy, 145.72 TL total bill, and alert counts of 1 OVERLOAD, 1 LOW_VOLTAGE, and 3 LOW_PF. |
+| `tests/period_edges.csv` | The report keeps the first record when peak power is tied. The peak is 2.21 kW on day 1 at hour 5. |
+| `tests/alert_priority.csv` | Day 1 at hour 18 shows OVERLOAD and a penalty-inclusive cost of 23.34 TL. The summary shows 3.51 TL in penalties and a total bill of 47.44 TL. |
